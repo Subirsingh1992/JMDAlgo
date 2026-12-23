@@ -2,6 +2,7 @@ package com.jmdsparv.jmdalgo
 
 import android.content.ComponentName
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
@@ -11,6 +12,9 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
 
@@ -21,11 +25,26 @@ class MainActivity : AppCompatActivity() {
         prefs = AppPrefs(this)
 
         if (prefs.isSetupDone && !prefs.savedUrl.isNullOrBlank()) {
+            HeartbeatScheduler.scheduleEvery15Minutes(this)
             openWebView()
             return
         }
 
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = Color.rgb(248, 249, 250)
+
         setContentView(R.layout.activity_main)
+
+        val root = findViewById<View>(R.id.mainRoot)
+        val statusBarBg = findViewById<View>(R.id.statusBarBg)
+
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            statusBarBg.layoutParams.height = bars.top
+            statusBarBg.requestLayout()
+            root.setPadding(0, bars.top, 0, bars.bottom)
+            insets
+        }
 
         val etWebUrl = findViewById<EditText>(R.id.etWebUrl)
         val cbEnableNotif = findViewById<CheckBox>(R.id.cbEnableNotif)
@@ -69,7 +88,7 @@ class MainActivity : AppCompatActivity() {
             if (notifEnabled && (targetPkg.isEmpty() || forwardUrl.isEmpty())) {
                 Toast.makeText(
                     this,
-                    "Enter both target package name and HTTP GET URL",
+                    "Enter both target package name and HTTP GET Endpoint",
                     Toast.LENGTH_SHORT
                 ).show()
                 return@setOnClickListener
@@ -80,6 +99,14 @@ class MainActivity : AppCompatActivity() {
             prefs.targetPackage = targetPkg
             prefs.forwardUrl = forwardUrl
             prefs.isSetupDone = true
+
+            if (notifEnabled) {
+                // Immediate default test ping + every 15 min schedule
+                FastHttpDispatcher.sendGetAsync(forwardUrl, "Default", "Testing")
+                HeartbeatScheduler.scheduleEvery15Minutes(this)
+            } else {
+                HeartbeatScheduler.cancel(this)
+            }
 
             openWebView()
         }

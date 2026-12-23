@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.graphics.Color
 import android.os.Bundle
 import android.os.Message
+import android.view.View
 import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.WebChromeClient
@@ -27,17 +28,20 @@ class WebViewActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        window.statusBarColor = Color.TRANSPARENT
+        window.statusBarColor = Color.rgb(248, 249, 250)
 
         setContentView(R.layout.activity_webview)
         prefs = AppPrefs(this)
 
         val root = findViewById<ViewGroup>(R.id.webRoot)
+        val statusBarBg = findViewById<View>(R.id.statusBarBg)
         webView = findViewById(R.id.webView)
 
-        ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(0, 0, 0, systemBars.bottom)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            statusBarBg.layoutParams.height = bars.top
+            statusBarBg.requestLayout()
+            webView.setPadding(0, bars.top, 0, bars.bottom)
             insets
         }
 
