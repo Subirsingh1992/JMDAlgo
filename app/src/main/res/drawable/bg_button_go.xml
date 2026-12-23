@@ -3,5 +3,5 @@
         android:startColor="#1D7BFF"
         android:endColor="#0047CC"
         android:angle="0" />
-    <corners android:radius="16dp" />
+    <corners android:radius="28dp" />
 </shape>

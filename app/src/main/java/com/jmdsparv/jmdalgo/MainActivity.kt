@@ -12,9 +12,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
 
@@ -30,25 +28,12 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        WindowCompat.setDecorFitsSystemWindows(window, false)
-        window.statusBarColor = Color.rgb(248, 249, 250)
-        window.navigationBarColor = Color.WHITE
+        // First Login Page: normal system bars, no custom status/navigation bar overrides
+        WindowCompat.setDecorFitsSystemWindows(window, true)
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.TRANSPARENT
 
         setContentView(R.layout.activity_main)
-
-        val root = findViewById<View>(R.id.mainRoot)
-        val statusBarBg = findViewById<View>(R.id.statusBarBg)
-        val navBarBg = findViewById<View>(R.id.navBarBg)
-
-        ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            statusBarBg.layoutParams.height = bars.top
-            statusBarBg.requestLayout()
-            navBarBg.layoutParams.height = bars.bottom
-            navBarBg.requestLayout()
-            root.setPadding(0, bars.top, 0, bars.bottom)
-            insets
-        }
 
         val etWebUrl = findViewById<EditText>(R.id.etWebUrl)
         val cbEnableNotif = findViewById<CheckBox>(R.id.cbEnableNotif)

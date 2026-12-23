@@ -27,6 +27,7 @@ class WebViewActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // Status bar & navigation bar styling strictly for WebView screen
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = Color.rgb(248, 249, 250)
         window.navigationBarColor = Color.WHITE
