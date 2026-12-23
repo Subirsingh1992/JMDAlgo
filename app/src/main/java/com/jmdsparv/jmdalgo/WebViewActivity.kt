@@ -41,7 +41,11 @@ class WebViewActivity : AppCompatActivity() {
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             statusBarBg.layoutParams.height = bars.top
             statusBarBg.requestLayout()
-            webView.setPadding(0, bars.top, 0, bars.bottom)
+            // WebView strictly starts below status bar so top banners are never hidden
+            val lp = webView.layoutParams as ViewGroup.MarginLayoutParams
+            lp.topMargin = bars.top
+            lp.bottomMargin = bars.bottom
+            webView.layoutParams = lp
             insets
         }
 

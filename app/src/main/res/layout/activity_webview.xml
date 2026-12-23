@@ -3,16 +3,18 @@
     android:id="@+id/webRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/card_white">
+    android:background="@color/status_bar_bg">
 
-    <WebView
-        android:id="@+id/webView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
+    <!-- Status bar background only (rgb 248, 249, 250) -->
     <View
         android:id="@+id/statusBarBg"
         android:layout_width="match_parent"
         android:layout_height="24dp"
         android:background="@color/status_bar_bg" />
+
+    <!-- WebView is pushed below statusBarBg via topMargin in WebViewActivity -->
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 </FrameLayout>

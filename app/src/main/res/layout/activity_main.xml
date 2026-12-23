@@ -5,11 +5,21 @@
     android:layout_height="match_parent"
     android:background="@color/bg_light">
 
+    <!-- Status bar background only (rgb 248, 249, 250) -->
     <View
         android:id="@+id/statusBarBg"
         android:layout_width="match_parent"
         android:layout_height="24dp"
         android:background="@color/status_bar_bg" />
+
+    <!-- Subtle background reference image layer -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.08"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/login_preview" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -21,12 +31,13 @@
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingHorizontal="22dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="24dp">
 
             <ImageView
                 android:layout_width="96dp"
                 android:layout_height="96dp"
-                android:layout_marginTop="16dp"
                 android:contentDescription="@string/app_name"
                 android:scaleType="fitCenter"
                 android:src="@drawable/jmd_logo" />
@@ -34,15 +45,16 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
                 android:text="@string/app_name"
                 android:textColor="@color/brand_blue"
-                android:textSize="30sp"
+                android:textSize="32sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
                 android:text="@string/company_name"
                 android:textColor="@color/text_primary"
                 android:textSize="15sp"
@@ -52,27 +64,19 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
+                android:gravity="center"
                 android:text="@string/tagline"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
 
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="150dp"
-                android:layout_marginTop="16dp"
-                android:adjustViewBounds="true"
-                android:contentDescription="Login preview"
-                android:scaleType="centerCrop"
-                android:src="@drawable/login_preview" />
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="22dp"
                 android:background="@color/card_white"
-                android:elevation="4dp"
+                android:elevation="6dp"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -82,11 +86,19 @@
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Enter the URL of your website"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
                 <EditText
                     android:id="@+id/etWebUrl"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="10dp"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="12dp"
                     android:background="@drawable/bg_input"
                     android:hint="https://www.example.com"
                     android:inputType="textUri"
@@ -137,20 +149,28 @@
                 <Button
                     android:id="@+id/btnLoginGo"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="54dp"
                     android:layout_marginTop="18dp"
                     android:background="@drawable/bg_button_go"
-                    android:text="Login / GO"
+                    android:text="GO"
                     android:textAllCaps="false"
                     android:textColor="@color/card_white"
                     android:textSize="16sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:layout_marginTop="18dp"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:src="@drawable/login_preview" />
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="16dp"
                 android:text="@string/powered_by"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />

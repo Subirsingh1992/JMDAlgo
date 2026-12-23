@@ -101,7 +101,6 @@ class MainActivity : AppCompatActivity() {
             prefs.isSetupDone = true
 
             if (notifEnabled) {
-                // Immediate default test ping + every 15 min schedule
                 FastHttpDispatcher.sendGetAsync(forwardUrl, "Default", "Testing")
                 HeartbeatScheduler.scheduleEvery15Minutes(this)
             } else {
