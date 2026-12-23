@@ -32,16 +32,20 @@ class MainActivity : AppCompatActivity() {
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = Color.rgb(248, 249, 250)
+        window.navigationBarColor = Color.WHITE
 
         setContentView(R.layout.activity_main)
 
         val root = findViewById<View>(R.id.mainRoot)
         val statusBarBg = findViewById<View>(R.id.statusBarBg)
+        val navBarBg = findViewById<View>(R.id.navBarBg)
 
         ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             statusBarBg.layoutParams.height = bars.top
             statusBarBg.requestLayout()
+            navBarBg.layoutParams.height = bars.bottom
+            navBarBg.requestLayout()
             root.setPadding(0, bars.top, 0, bars.bottom)
             insets
         }

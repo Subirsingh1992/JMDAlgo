@@ -29,19 +29,23 @@ class WebViewActivity : AppCompatActivity() {
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = Color.rgb(248, 249, 250)
+        window.navigationBarColor = Color.WHITE
 
         setContentView(R.layout.activity_webview)
         prefs = AppPrefs(this)
 
         val root = findViewById<ViewGroup>(R.id.webRoot)
         val statusBarBg = findViewById<View>(R.id.statusBarBg)
+        val navBarBg = findViewById<View>(R.id.navBarBg)
         webView = findViewById(R.id.webView)
 
         ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             statusBarBg.layoutParams.height = bars.top
             statusBarBg.requestLayout()
-            // WebView strictly starts below status bar so top banners are never hidden
+            navBarBg.layoutParams.height = bars.bottom
+            navBarBg.requestLayout()
+
             val lp = webView.layoutParams as ViewGroup.MarginLayoutParams
             lp.topMargin = bars.top
             lp.bottomMargin = bars.bottom
