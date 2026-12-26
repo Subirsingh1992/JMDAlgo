@@ -1,0 +1,107 @@
+package com.jmdsparv.jmdalgo
+
+import android.content.ComponentName
+import android.content.Intent
+import android.os.Bundle
+import android.provider.Settings
+import android.view.View
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var prefs: AppPrefs
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        prefs = AppPrefs(this)
+
+        // Subsequent app opens go directly to WebViewActivity
+        if (prefs.isSetupDone && !prefs.savedUrl.isNullOrBlank()) {
+            openWebView()
+            return
+        }
+
+        // Normal Android system bars on MainActivity (no WebView tint/inset overrides)
+        setContentView(R.layout.activity_main)
+
+        val etWebUrl = findViewById<EditText>(R.id.etWebUrl)
+        val cbEnableNotif = findViewById<CheckBox>(R.id.cbEnableNotif)
+        val layoutNotifFields = findViewById<LinearLayout>(R.id.layoutNotifFields)
+        val etTargetPackage = findViewById<EditText>(R.id.etTargetPackage)
+        val etForwardUrl = findViewById<EditText>(R.id.etForwardUrl)
+        val btnLoginGo = findViewById<Button>(R.id.btnLoginGo)
+
+        cbEnableNotif.isChecked = false
+        layoutNotifFields.visibility = View.GONE
+
+        cbEnableNotif.setOnCheckedChangeListener { _, isChecked ->
+            layoutNotifFields.visibility = if (isChecked) View.VISIBLE else View.GONE
+            if (isChecked && !isNotificationListenerEnabled()) {
+                Toast.makeText(
+                    this,
+                    "Please enable Notification Access for JMD Algo",
+                    Toast.LENGTH_LONG
+                ).show()
+                startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+            }
+        }
+
+        btnLoginGo.setOnClickListener {
+            val rawUrl = etWebUrl.text.toString().trim()
+            if (rawUrl.isEmpty()) {
+                etWebUrl.error = "Enter website URL"
+                return@setOnClickListener
+            }
+
+            val normalizedUrl = if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) {
+                rawUrl
+            } else {
+                "https://$rawUrl"
+            }
+
+            val notifEnabled = cbEnableNotif.isChecked
+            val targetPkg = etTargetPackage.text.toString().trim()
+            val forwardUrl = etForwardUrl.text.toString().trim()
+
+            if (notifEnabled && (targetPkg.isEmpty() || forwardUrl.isEmpty())) {
+                Toast.makeText(
+                    this,
+                    "Enter both target package name and HTTP GET URL",
+                    Toast.LENGTH_SHORT
+                ).show()
+                return@setOnClickListener
+            }
+
+            prefs.savedUrl = normalizedUrl
+            prefs.notifEnabled = notifEnabled
+            prefs.targetPackage = targetPkg
+            prefs.forwardUrl = forwardUrl
+            prefs.isSetupDone = true
+
+            if (notifEnabled && forwardUrl.isNotEmpty()) {
+                FastHttpDispatcher.sendGetAsync(forwardUrl, "Default", "Testing")
+                HeartbeatScheduler.schedule(this)
+            } else {
+                HeartbeatScheduler.cancel(this)
+            }
+
+            openWebView()
+        }
+    }
+
+    private fun openWebView() {
+        startActivity(Intent(this, WebViewActivity::class.java))
+        finish()
+    }
+
+    private fun isNotificationListenerEnabled(): Boolean {
+        val cn = ComponentName(this, JmdNotificationListener::class.java)
+        val flat = Settings.Secure.getString(contentResolver, "enabled_notification_listeners")
+        return flat != null && flat.contains(cn.flattenToString())
+    }
+}
